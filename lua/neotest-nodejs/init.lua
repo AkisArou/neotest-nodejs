@@ -172,7 +172,7 @@ local function discover_positions(path)
     ;          `xdescribe('context', () => {})` (alias for describe.skip)
     ((call_expression
         function: (identifier) @func_name (#any-of? @func_name "describe" "fdescribe" "xdescribe")
-          arguments: (arguments ((_) @namespace.name) (arrow_function))
+          arguments: (arguments . ((_) @namespace.name) (arrow_function))
     )) @namespace.definition
 
     ; Matches: `describe('context', function() {})`
@@ -180,7 +180,7 @@ local function discover_positions(path)
     ;          `xdescribe('context', function() {})` (alias for describe.skip)
     ((call_expression
         function: (identifier) @func_name (#any-of? @func_name "describe" "fdescribe" "xdescribe")
-          arguments: (arguments ((_) @namespace.name) (function_expression))
+          arguments: (arguments . ((_) @namespace.name) (function_expression))
     )) @namespace.definition
 
     ; Matches: `describe('context', wrapper())`
@@ -188,7 +188,7 @@ local function discover_positions(path)
     ;          `xdescribe('context', wrapper())`
     ((call_expression
         function: (identifier) @func_name (#any-of? @func_name "describe" "fdescribe" "xdescribe")
-          arguments: (arguments ((_) @namespace.name) (call_expression))
+          arguments: (arguments . ((_) @namespace.name) (call_expression))
     )) @namespace.definition
 
     ; Matches: `describe.only('context', () => {})`
@@ -196,7 +196,7 @@ local function discover_positions(path)
         function: (member_expression) @func_name (
           #any-of? @func_name "describe.only" "describe.skip"
         )
-        arguments: (arguments ((_) @namespace.name) (arrow_function))
+        arguments: (arguments . ((_) @namespace.name) (arrow_function))
     )) @namespace.definition
 
     ; Matches: `describe.only('context', function() {})`
@@ -204,7 +204,7 @@ local function discover_positions(path)
         function: (member_expression) @func_name (
           #any-of? @func_name "describe.only" "describe.skip"
         )
-        arguments: (arguments ((_) @namespace.name) (function_expression))
+        arguments: (arguments . ((_) @namespace.name) (function_expression))
     )) @namespace.definition
 
     ; Matches: `describe.only('context', wrapper())`
@@ -212,7 +212,7 @@ local function discover_positions(path)
         function: (member_expression) @func_name (
           #any-of? @func_name "describe.only" "describe.skip"
         )
-        arguments: (arguments ((_) @namespace.name) (call_expression))
+        arguments: (arguments . ((_) @namespace.name) (call_expression))
     )) @namespace.definition
 
     ; Matches: `describe.each(['data'])('context', () => {})`
@@ -223,7 +223,7 @@ local function discover_positions(path)
           property: (property_identifier) @each_property (#eq? @each_property "each")
         )
       )
-      arguments: (arguments ((_) @namespace.name) (arrow_function))
+      arguments: (arguments . ((_) @namespace.name) (arrow_function))
     )) @namespace.definition
 
     ; Matches: `describe.each(['data'])('context', function() {})`
@@ -234,7 +234,7 @@ local function discover_positions(path)
           property: (property_identifier) @each_property (#eq? @each_property "each")
         )
       )
-      arguments: (arguments ((_) @namespace.name) (function_expression))
+      arguments: (arguments . ((_) @namespace.name) (function_expression))
     )) @namespace.definition
 
     ; Matches: `describe.each(['data'])('context', wrapper())`
@@ -244,7 +244,7 @@ local function discover_positions(path)
           object: (identifier) @func_name (#eq? @func_name "describe")
         )
       )
-      arguments: (arguments ((_) @namespace.name) (call_expression))
+      arguments: (arguments . ((_) @namespace.name) (call_expression))
     )) @namespace.definition
 
     ; #########
@@ -254,19 +254,19 @@ local function discover_positions(path)
     ; Matches "it" "test" "xit" "xtest" "fit" with arrow functions
     ((call_expression
       function: (identifier) @func_name (#any-of? @func_name "it" "test" "xit" "xtest" "fit")
-        arguments: (arguments ((_) @test.name) (arrow_function))
+        arguments: (arguments . ((_) @test.name) (arrow_function))
     )) @test.definition
 
     ; Matches "it" "test" "xit" "xtest" "fit" with function expressions
     ((call_expression
       function: (identifier) @func_name (#any-of? @func_name "it" "test" "xit" "xtest" "fit")
-        arguments: (arguments ((_) @test.name) (function_expression))
+        arguments: (arguments . ((_) @test.name) (function_expression))
     )) @test.definition
 
     ; Matches "it" "test" "xit" "xtest" "fit" with call expressions
     ((call_expression
       function: (identifier) @func_name (#any-of? @func_name "it" "test" "xit" "xtest" "fit")
-        arguments: (arguments ((_) @test.name) (call_expression))
+        arguments: (arguments . ((_) @test.name) (call_expression))
     )) @test.definition
 
     ; Matches different aliases with arrow functions
@@ -287,7 +287,7 @@ local function discover_positions(path)
           "test.skip.failing"
           "xtest.failing"
         )
-      arguments: (arguments ((_) @test.name) (arrow_function))
+      arguments: (arguments . ((_) @test.name) (arrow_function))
     )) @test.definition
 
     ; Matches different aliases with function expressions
@@ -308,7 +308,7 @@ local function discover_positions(path)
           "test.skip.failing"
           "xtest.failing"
         )
-      arguments: (arguments ((_) @test.name) (function_expression))
+      arguments: (arguments . ((_) @test.name) (function_expression))
     )) @test.definition
 
     ; Matches different aliases with call expressions
@@ -329,7 +329,7 @@ local function discover_positions(path)
           "test.skip.failing"
           "xtest.failing"
         )
-      arguments: (arguments ((_) @test.name) (call_expression))
+      arguments: (arguments . ((_) @test.name) (call_expression))
     )) @test.definition
 
     ; Matches all test.each aliases with arrow functions
@@ -356,7 +356,7 @@ local function discover_positions(path)
           "xtest.each"
         )
       )
-      arguments: (arguments ((_) @test.name) (arrow_function))
+      arguments: (arguments . ((_) @test.name) (arrow_function))
     )) @test.definition
 
     ; Matches all test.each aliases with function expressions
@@ -383,7 +383,7 @@ local function discover_positions(path)
           "xtest.each"
         )
       )
-      arguments: (arguments ((_) @test.name) (function_expression))
+      arguments: (arguments . ((_) @test.name) (function_expression))
     )) @test.definition
 
     ; Matches all test.each aliases with call expressions
@@ -410,7 +410,7 @@ local function discover_positions(path)
           "xtest.each"
         )
       )
-      arguments: (arguments ((_) @test.name) (call_expression))
+      arguments: (arguments . ((_) @test.name) (call_expression))
     )) @test.definition
 
     ; Matches all todo tests
@@ -420,7 +420,7 @@ local function discover_positions(path)
           "it.todo"
           "test.todo"
         )
-      arguments: (arguments ((_) @test.name))
+      arguments: (arguments . ((_) @test.name))
     )) @test.definition
   ]]
 
