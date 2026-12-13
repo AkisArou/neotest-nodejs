@@ -10,6 +10,24 @@ test_utils.prepare_vim_treesitter()
 describe("adapter.discover_positions", function()
   assert:set_parameter("TableFormatLevel", 10)
 
+  async.it("preserves names and nesting when calls have options", function()
+    package.loaded["neotest-nodejs"] = nil
+
+    local path = vim.fs.normalize("./spec/tests/timeoutOptions.test.js")
+    local adapter = require("neotest-nodejs")({ nodeCommand = "node" })
+    local positions = {}
+    for _, position in adapter.discover_positions(path):iter() do
+      positions[#positions + 1] = { position.type, position.id }
+    end
+
+    assert.are.same({
+      { PositionType.file, path },
+      { PositionType.namespace, path .. "::suite with options" },
+      { PositionType.test, path .. "::suite with options::it with options" },
+      { PositionType.test, path .. "::suite with options::test with options" },
+    }, positions)
+  end)
+
   async.it("provides meaningful names from a basic spec", function()
     package.loaded["neotest-nodejs"] = nil
 
